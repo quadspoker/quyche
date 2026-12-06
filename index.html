@@ -60,24 +60,28 @@ strong{color:var(--ink);font-weight:600}
 </header>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:rgba(17,17,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .scroll{max-width:980px;margin:0 auto;display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
-.nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
-.nav a:hover,.nav a:focus-visible{color:#111;background:var(--gold);border-color:var(--gold);outline:none}
-@media(max-width:900px){.nav{position:static}}
+.tabs{position:sticky;top:0;z-index:5;background:rgba(17,17,17,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs .scroll{max-width:980px;margin:0 auto;display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;color:var(--mute);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}
+.tab b{color:var(--gold);font-weight:800}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.tab:focus-visible,.subnav button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.subnav button{appearance:none;font:inherit;font-size:14px;font-weight:500;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;text-align:left}
+.subnav button:hover{color:var(--ink);border-color:rgba(215,186,133,.5)}
+.subnav button[aria-pressed=true]{color:#111;background:var(--gold);border-color:var(--gold)}
+html.js .chap{display:none}
+html.js .chap.on{display:block}
+.hide{display:none!important}
+@media print{.tabs,.subnav{display:none}html.js .chap{display:block}.hide{display:block!important}}
 </style>
-<nav class="nav" aria-label="Mục lục"><div class="scroll">
-  <a href="#yeu-cau-chung">I. Yêu cầu chung</a>
-  <a href="#quyen-quyet-dinh">Quyền ra quyết định</a>
-  <a href="#toan-ven">Toàn vẹn trò chơi</a>
-  <a href="#nguoi-choi-dealer">Người chơi &amp; dealer</a>
-  <a href="#van-hanh">Vận hành giải</a>
-  <a href="#hanh-chinh">Hành chính</a>
-  <a href="#khach-hang">Khách hàng</a>
-  <a href="#an-ninh">An toàn</a>
-  <a href="#bao-cao">Báo cáo</a>
-  <a href="#floor">II. Floor</a>
-  <a href="#atd">III. ATD</a>
+<script>document.documentElement.classList.add('js')</script>
+<nav class="tabs" aria-label="Mục lục"><div class="scroll" role="tablist">
+  <a class="tab" role="tab" href="#yeu-cau-chung"><b>I</b>Yêu cầu chung</a>
+  <a class="tab" role="tab" href="#floor"><b>II</b>Floor</a>
+  <a class="tab" role="tab" href="#atd"><b>III</b>ATD</a>
+  <a class="tab" role="tab" href="#chip-master"><b>IV</b>Chip Master</a>
 </div></nav>
 
 <style>
@@ -299,6 +303,154 @@ foot,footer{display:block}
     </ul>
   </div>
 </section>
+<style>
+.shifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.shift{padding:18px;background:var(--panel2);border-radius:10px;border:1px solid var(--line)}
+.shift h4{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--gold)}
+.shift ul.rules>li{font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tools li{padding:7px 14px;border-radius:999px;border:1px solid rgba(215,186,133,.45);color:var(--ink);font-size:14px;font-weight:500}
+.steps strong{color:var(--ink)}
+</style>
+<section class="chap" id="chip-master">
+  <header><span class="num">IV</span><h2>CHIP MASTER<small>Quy tắc làm việc Chip Master full/part- time</small></h2></header>
+
+  <div class="block" id="cm-quan-ly-chip">
+    <h3>1. Quản lý chip</h3>
+    <div class="sub" style="margin-top:4px">
+      <h4>Mục đích:</h4>
+      <p class="note" style="margin-top:0">Quy định này được ban hành nhằm đảm bảo việc quản lý, xuất - nhập, bảo quản và kiểm kê chip được thực hiện thống nhất, chính xác, hạn chế thất thoát và duy trì kho chip luôn trong tình trạng ngăn nắp.</p>
+    </div>
+    <div class="sub">
+      <h4>Nguyên tắc:</h4>
+      <p><strong>Kiểm soát:</strong></p>
+      <ul class="rules">
+        <li>Mọi hoạt động xuất, nhập, điều chuyển và hoàn trả chip đều phải được kiểm soát.</li>
+        <li>Không để chip ra khỏi kho hoặc vào kho khi chưa được kiểm đếm và ghi nhận.</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <h4>Nguyên tắc kiểm đếm</h4>
+      <ul class="rules">
+        <li>Chip phải được kiểm đếm trước khi phát và sau khi nhận lại.</li>
+        <li>Nếu phát hiện chênh lệch, phải dừng giao nhận và kiểm tra lại trước khi tiếp tục.</li>
+        <li>Không bàn giao chip khi chưa xác nhận đủ số lượng.</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <h4>Nguyên tắc sắp xếp</h4>
+      <ul class="rules">
+        <li>Chip được phân loại theo màu sắc, mệnh giá và loại chip.</li>
+        <li>Mỗi loại chip có vị trí lưu trữ cố định.</li>
+        <li>Chip trong rack phải được xếp ngay ngắn; chip lẻ chưa đủ cọc phải xếp quay ra ngoài và không xếp lẫn vào các cọc chip mệnh giá khác</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <h4>Nguyên tắc bảo quản</h4>
+      <ul class="rules">
+        <li>Khu vực lưu trữ chip phải luôn sạch sẽ, gọn gàng và dễ kiểm kê.</li>
+        <li>Chỉ người có trách nhiệm mới được phép tiếp cận và quản lý kho chip.</li>
+        <li>Mọi trường hợp thiếu, thừa, thất lạc, hư hỏng hoặc bất thường liên quan đến chip phải được báo cáo vào nhóm, đồng thời nhập vào file Excel.</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <h4>Nguyên tắc ghi nhận xuất/nhập kho</h4>
+      <ul class="rules">
+        <li>Mọi trường hợp xuất chip từ kho lớn sang kho bé hoặc nhập chip từ kho bé về kho lớn đều phải được cập nhật vào sheet theo dõi trên file Excel ngay sau khi thực hiện.</li>
+        <li>Người thực hiện xuất/nhập chip có trách nhiệm ghi đầy đủ các thông tin theo biểu mẫu, bao gồm: ngày, giờ, người thực hiện, loại chip, mệnh giá, số lượng và ghi chú (nếu có).</li>
+        <li>Không được xuất hoặc nhập chip mà không cập nhật vào file Excel.</li>
+        <li>Dữ liệu trên sheet Excel phải luôn khớp với số lượng chip thực tế trong kho để phục vụ việc kiểm kê và đối chiếu.</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <h4>Lưu ý:</h4>
+      <div class="alert" style="margin-top:0">
+        <div>Tất cả số lượng chip lưu trữ trong kho bé phải được duy trì ở số lượng chẵn theo định mức quy định.</div>
+        <div>Cuối mỗi ca, Chip Master có trách nhiệm kiểm tra và đối chiếu số lượng chip thực tế với số liệu theo dõi.</div>
+        <div>Trường hợp phát hiện thiếu hụt hoặc thất thoát chip - người phụ trách chốt tour sẽ chịu trách nhiệm theo mức xử lý và quy định hiện hành của bộ phận.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="cm-giao-ca">
+    <h3>2. Quy trình giao ca</h3>
+    <div class="shifts">
+      <div class="shift">
+        <h4>2.1 Ca Sáng</h4>
+        <ul class="rules">
+          <li>Tiếp nhận số lượng chip được bàn giao từ ca tối, sắp xếp thành từng bộ và ghi chép vào sổ (chip chẵn và lẻ được ghi chép riêng biệt).</li>
+          <li>Kiểm tra pin đồng hồ, đảm bảo tất cả đồng hồ đặt trên bàn đều được sạc đầy.</li>
+          <li>Kiểm tra số lượng bài phải khớp với số liệu được ghi chép vào ngày hôm trước (bao gồm cả bài tái sử dụng và bài hủy). Sau đó, lọc ra bài hủy và cất giữ riêng, đồng thời ghi chép vào sổ mới số lượng bài còn tái sử dụng được.</li>
+          <li>Chuẩn bị chip cho tour chơi buổi chiều.</li>
+        </ul>
+      </div>
+      <div class="shift">
+        <h4>2.2 Ca Chiều</h4>
+        <ul class="rules">
+          <li>Tiếp nhận chip từ ca sáng, sắp xếp thành từng bộ và ghi chép vào sổ.</li>
+          <li><strong>Bàn giao ca:</strong>
+            <ul class="dash">
+              <li>Ca sáng chuyển giao sổ cho ca chiều, thông báo tình trạng số lượng chip được phát ra, tồn kho và chip được xuất cho TD chip race đã được thu hồi hay chưa.</li>
+            </ul></li>
+          <li>Sắp xếp chip cho tour buổi tối.</li>
+        </ul>
+      </div>
+      <div class="shift">
+        <h4>2.3 Ca Tối</h4>
+        <ul class="rules">
+          <li>Tiếp nhận chip và sắp xếp theo bộ cho tour buổi tối. Ghi chép vào sổ số lượng chip chẵn và lẻ.</li>
+          <li><strong>Bàn giao ca:</strong> Tương tự như quy trình bàn giao ca chiều (a)</li>
+          <li><strong>Chuẩn bị Chip cho Ca Sáng Hôm Sau:</strong>
+            <ul class="dash">
+              <li>Đếm lại số lượng bài, ghi chép rõ ràng vào sổ số lượng bài còn sử dụng được và bài hủy trong ngày hôm 2.</li>
+            </ul></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="cm-so-sach">
+    <h3>Ghi chép sổ sách</h3>
+    <p style="margin:0 0 14px;color:var(--mute)">Ghi rõ ràng ngày tháng, tên tour đấu, bộ chip sử dụng, số lượng chip chẵn lẻ và công thức.</p>
+    <ol class="steps">
+      <li>Nhập số lượng chip 100, 500, 1.000, 5.000 và 25.000 được xuất ra, chẵn lẻ ghi riêng từng dòng (lưu ý: không cộng gộp)</li>
+      <li>Ghi lại số lượng chip được xuất ra cho Dealer cùng với thời gian xuất, 1 ô tương ứng với số lượng chip xuất ra trong vòng 1 tiếng.</li>
+      <li><strong>Đóng buy:</strong> Chốt buy với TD, ghi rõ số lượng chip xuất ra, chip thu vào (bắt buộc ghi rõ chẵn lẻ) và số lượng buy-in.</li>
+      <li><strong>Nhập vào bảng:</strong> Chip được nhận về từ TD: (chẵn lẻ ghi riêng từng dòng, không gộp) và chip còn trong kho (chẵn lẻ ghi riêng từng dòng). Tổng cộng 4 dòng (lưu ý: dòng nào là chip từ TD trả ghi là “back”, chip còn trong kho (stock)</li>
+      <li><strong>Chip race:</strong> Ghi chú chip race (CR), thu chip về ghi rõ từng ô, bắt buộc có chữ ký của TD và CM. Ghi rõ dư hay thiếu. Đếm đồng chip được race để biết chip có bị thiếu hay không. Nếu thiếu, báo Floor ngay.</li>
+      <li><strong>Colour up:</strong> Ghi rõ (CU) đồng thời cũng phải có chữ ký của Dealer và CM.</li>
+      <li><strong>End tour:</strong> (Ghi chú là “End”) ghi vào dòng cuối cùng số lượng chip end về. Có chữ ký của TD và CM. Chụp ảnh cả sổ và chip được xếp ra gửi nhóm, thông báo ngày tháng, số lượng chip và tình trạng chip (chip mất, chip vỡ).</li>
+      <li>Dòng note ghi rõ tổng số chip của tour. Chip bị rơi không xác định được, chip vỡ, vv.</li>
+    </ol>
+  </div>
+
+  <div class="block" id="cm-dung-cu">
+    <h3>3. Quản lý dụng cụ bàn chơi</h3>
+    <div class="sub" style="margin-top:4px">
+      <h4>3.1 Phạm vi quản lý</h4>
+      <p style="margin:0">Các dụng cụ bao gồm:</p>
+      <ul class="tools"><li>Button</li><li>All In</li><li>Clock</li><li>Deck</li><li>Bài</li><li>Time bank vàng</li><li>Time bank đỏ</li></ul>
+    </div>
+    <div class="sub">
+      <h4>3.2 Quy định quản lý</h4>
+      <ul class="rules">
+        <li>Toàn bộ dụng cụ phải được bảo quản tại khu vực quy định và sắp xếp gọn gàng, dễ kiểm soát.</li>
+        <li>Việc cấp phát và thu hồi dụng cụ phải được thực hiện theo đúng số lượng yêu cầu của từng ca làm việc.</li>
+        <li>Sau khi kết thúc ca, tất cả dụng cụ phải được kiểm đếm và hoàn trả đầy đủ về kho.</li>
+        <li>Không tự ý sử dụng, trao đổi hoặc di chuyển dụng cụ khi chưa được sự đồng ý của người phụ trách.</li>
+        <li>Mọi trường hợp thiếu, hư hỏng hoặc thất lạc dụng cụ phải được báo cáo ngay để kịp thời xử lý và bổ sung.</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <h4>Quy định đối với dụng cụ hư hỏng</h4>
+      <div class="alert" style="margin-top:0">
+        <div>Khi phát hiện dụng cụ bị hư hỏng, không được tiếp tục đưa vào sử dụng.</div>
+        <div>Dụng cụ hư hỏng phải được dán sticker "HỎNG" để dễ nhận biết và tránh cấp phát nhầm.</div>
+        <div>Sau khi dán nhãn, dụng cụ phải được tách riêng và lưu tại khu vực quy định chờ sửa chữa hoặc thay thế.</div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <style>
@@ -316,5 +468,35 @@ foot,footer{display:block}
   <span><b>Quads Poker Club</b></span>
   <span>quadspoker.vn</span>
 </footer>
+<script>
+{
+const secs=[...document.querySelectorAll('.chap')];
+const tabs=[...document.querySelectorAll('.tab')];
+const bar=document.querySelector('.tabs');
+const toTop=()=>{const y=bar.offsetTop;if(scrollY>y)scrollTo({top:y})};
+const label=(b,s)=>{const h=b.querySelector(':scope>h3');if(h)return h.textContent.trim();if(b.classList.contains('callout'))return 'Vai trò Floor/ATD';if(s.id==='yeu-cau-chung'&&b===s.querySelector(':scope>.block'))return 'Quy định chung';return ''};
+const show=(s,b)=>{if(!s._items)return;for(const it of s._items){it.b.classList.toggle('hide',!!b&&it.b!==b);it.btn.setAttribute('aria-pressed',String(it.b===b))}s._all.setAttribute('aria-pressed',String(!b))};
+for(const s of secs){
+  const items=[...s.querySelectorAll(':scope>.block,:scope>.callout')].map(b=>({b,l:label(b,s)})).filter(x=>x.l);
+  if(items.length<2)continue;
+  const nav=document.createElement('div');nav.className='subnav';nav.setAttribute('aria-label','Đầu mục');
+  const mk=(t,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.addEventListener('click',()=>{f();toTop()});nav.append(x);return x};
+  s._all=mk('Tất cả',()=>show(s,null));
+  for(const it of items)it.btn=mk(it.l,()=>show(s,it.b));
+  s._items=items;
+  s.querySelector(':scope>header').after(nav);
+}
+const route=()=>{
+  const id=decodeURIComponent(location.hash.slice(1));
+  const el=id?document.getElementById(id):null;
+  const cur=(el&&el.closest('.chap'))||secs[0];
+  for(const x of secs)x.classList.toggle('on',x===cur);
+  for(const t of tabs)t.setAttribute('aria-selected',String(t.getAttribute('href')==='#'+cur.id));
+  show(cur,el&&el!==cur?el:null);
+};
+addEventListener('hashchange',()=>{route();toTop()});
+route();
+}
+</script>
 </body>
 </html>
