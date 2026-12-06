@@ -498,5 +498,20 @@ addEventListener('hashchange',()=>{route();toTop()});
 route();
 }
 </script>
+<style>
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wm{position:fixed;inset:0;z-index:50;pointer-events:none;background-repeat:repeat;background-size:340px 220px}
+@media print{body>*{display:none!important}body::after{content:"Tài liệu nội bộ Quads Poker Club - không được phép in.";display:block;padding:40px;font:16px sans-serif;color:#000}}
+</style>
+<div class="wm" aria-hidden="true"></div>
+<script>
+{
+const svg='<svg xmlns="http://www.w3.org/2000/svg" width="340" height="220"><text x="170" y="115" text-anchor="middle" transform="rotate(-24 170 110)" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="#e9e6df" fill-opacity=".07">TÀI LIỆU NỘI BỘ</text></svg>';
+document.querySelector('.wm').style.backgroundImage='url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';
+const stop=e=>e.preventDefault();
+for(const t of ['copy','cut','contextmenu','dragstart','selectstart'])document.addEventListener(t,stop);
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','x','a','s','p','u'].includes(e.key.toLowerCase()))e.preventDefault()});
+}
+</script>
 </body>
 </html>
