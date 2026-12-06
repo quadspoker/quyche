@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy chế TD/Floor QPC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal staff handbook of a premium poker room, calm and exact.
+   IDEA: the club's printed rulebook card kept at the TD desk — black felt, gold foil.
+   PICTURE: the gold Quads logo on a dark felt band, with a gold-foil rule.
+   COLOUR and TYPE: QPC brand — #111 ground, ivory #e9e6df ink, gold #B78E54→#F7D19A; Be Vietnam Pro.
+   LAYOUT: hero, section links, then one reading column with numbered role chapters. */
+:root{color-scheme:dark;--bg:#111111;--panel:#18181a;--panel2:#1f1f22;--line:rgba(233,230,223,.10);--ink:#e9e6df;--mute:#b4b5b1;--dim:#8e8f8b;--gold:#d7ba85;--gold2:#bb9a65;--foil:linear-gradient(120deg,#B78E54 0%,#F7D19A 24%,#B78E54 49%,#F7D19A 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+strong{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;padding:clamp(40px,7vw,96px) max(5vw,16px) clamp(36px,5vw,64px);background:radial-gradient(120% 90% at 85% 10%,#2a241a 0%,rgba(42,36,26,0) 55%),radial-gradient(90% 80% at 0% 100%,#1b1a17 0%,#111 70%);border-bottom:1px solid var(--line);overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--foil)}
+.hero .in{max-width:980px;margin:0 auto;display:grid;gap:28px}
+.logo{width:clamp(180px,26vw,280px);height:auto;display:block}
+.hero h1{font-size:clamp(32px,5.2vw,52px);font-weight:800;letter-spacing:-.01em}
+.hero h1 span{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--mute);max-width:60ch}
+.suits{position:absolute;right:max(4vw,12px);top:50%;transform:translateY(-50%);width:clamp(160px,24vw,300px);opacity:.16;pointer-events:none}
+@media(max-width:700px){.suits{display:none}}
+</style>
+<header class="hero">
+  <svg class="suits" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B78E54"/><stop offset=".3" stop-color="#F7D19A"/><stop offset=".6" stop-color="#B78E54"/><stop offset="1" stop-color="#F7D19A"/></linearGradient></defs>
+    <g fill="url(#sg)">
+      <path d="M50 12c10 16 34 26 34 46a16 16 0 0 1-28 10l6 22H40l6-22a16 16 0 0 1-28-10c0-20 24-30 32-46z"/>
+      <path d="M150 20c8 12 30 28 30 38s-14 20-30 42c-16-22-30-32-30-42s22-26 30-38z"/>
+      <path d="M50 182c-22-18-38-30-38-48a18 18 0 0 1 38-6 18 18 0 0 1 38 6c0 18-16 30-38 48z"/>
+      <path d="M150 110a17 17 0 0 1 16 22 17 17 0 1 1-8 30l6 18h-28l6-18a17 17 0 1 1-8-30 17 17 0 0 1 16-22z"/>
+    </g>
+  </svg>
+  <div class="in">
+    <svg class="logo" width="176" height="64" viewBox="0 0 176 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quads Poker Club">
+      <path d="M0.538594 51.2906C0.476488 53.8875 1.58768 55.7397 4.10883 56.4067C9.18304 57.7489 14.6551 55.8685 19.1451 53.2948C22.0238 51.7463 24.3788 49.785 27.1836 47.8205C24.6037 50.7739 21.5387 53.3295 18.1078 55.3782C14.7071 57.4104 11.0227 58.3911 7.07312 58.2111C5.54734 58.1418 4.16087 58.0658 2.59648 57.4814C2.26748 59.9511 3.90405 61.9157 6.31443 62.5199C10.9875 63.692 16.5216 61.115 19.8552 57.9585L25.4212 52.6889C28.3536 49.5556 31.9087 47.2477 36.0849 46.0194C38.4348 45.3277 40.7865 44.8225 43.2136 44.8176C43.8431 45.1114 44.5699 45.5241 45.347 45.539L48.4943 45.5968C48.6168 45.5984 48.684 46.0095 48.6101 46.1927C45.572 46.3677 42.9249 47.1486 40.9476 49.6596C43.7122 50.6782 47.321 50.343 50.3105 50.0624C50.4179 50.1895 50.4179 50.4652 50.334 50.5626C45.6962 51.0694 40.0345 51.989 36.8704 55.4063C40.2191 56.4447 44.1318 55.8702 47.3546 55.4624C47.5157 55.7381 47.4553 56.0105 47.3025 56.0402L40.961 57.2222C37.4025 57.8859 32.3569 60.0518 30.1882 63.0036C32.6943 63.6986 35.1332 63.6739 37.6409 63.238C48.6319 61.3313 55.148 50.9407 52.1518 40.2793C53.9663 38.8546 55.5391 37.4035 57.0011 35.7097C60.427 31.6568 62.6896 26.7603 61.5214 21.5601L78.2681 0.69796C78.3974 0.536175 78.3873 0.314957 78.3739 0.220858C78.3621 0.139965 78.2496 0.0706281 78.1456 0.1119C78.0768 0.139965 77.9324 0.148219 77.8199 0.26213L63.9838 14.4943C61.9041 16.6322 58.354 16.5315 56.9021 18.2765L54.3272 21.3735C52.5731 23.0789 50.3558 23.8911 47.7272 24.1899C48.3147 25.3571 49.6844 25.4693 50.8761 25.2415C52.7729 24.9344 54.0502 23.7029 55.7372 22.5291C54.5857 24.4375 52.3667 25.6641 50.0604 25.7632C50.6311 27.3134 53.0414 27.2143 54.5706 25.8853L57.1656 22.7041C57.0833 23.8118 56.3398 24.5977 55.7724 25.4297C55.1044 26.4087 54.0788 26.9138 52.9172 27.3431C54.0284 28.3864 55.8177 28.2692 56.6369 27.1169C57.3922 26.0537 57.5936 24.8337 57.978 23.5609C58.8324 24.6257 58.9784 26.029 58.5319 27.3497C57.4627 30.5078 53.8102 33.06 50.7402 34.5541C45.2614 20.5794 30.1899 13.3486 15.6689 16.9838C14.2002 17.352 12.9043 17.938 11.8234 18.9088C12.6492 19.9125 13.6865 20.3978 14.8548 20.7264C19.9206 22.1494 26.9822 21.007 32.3451 20.4259L32.4257 21.0153C28.7799 21.6244 24.0498 22.1461 21.1795 24.5762C23.3985 26.6794 29.124 26.724 31.9574 26.133L39.2305 24.6158C39.2943 24.7958 39.3496 25.0434 39.306 25.2134L33.4731 26.9287C31.8248 27.4124 30.393 28.2857 29.1509 29.514C30.9284 31.0939 34.9435 31.4587 37.1239 31.0757L44.2778 29.8194L44.4809 30.3774C41.1541 31.3068 37.4411 32.2049 35.1953 34.9998C37.8004 36.6144 41.7365 35.751 44.8619 35.0444C45.0499 35.0015 45.1037 35.439 44.9761 35.5265C44.4658 35.8814 41.8406 36.0168 39.9287 39.2574C39.2238 40.0647 37.8239 40.4279 36.7983 40.7515C29.8038 42.9603 19.0965 43.1403 11.6874 42.4667L6.10629 41.3507C5.69337 43.5778 6.99759 45.435 9.14779 46.0277C10.739 46.4668 12.3924 46.4651 14.2153 46.4354C18.3126 46.3677 22.1195 45.5654 25.9331 44.4923C26.0305 44.4643 26.1815 44.4296 26.2353 44.4577C26.2823 44.4824 26.3494 44.5221 26.3326 44.7532C21.3927 46.7095 16.1523 47.6075 10.7676 47.4458C8.39917 47.3748 6.26575 46.9538 4.07694 46.1696C3.65395 48.4561 4.86921 50.5312 7.14194 51.119C10.8784 52.0864 16.9412 50.6138 20.4242 48.9547L28.5735 45.0702C25.4917 47.3236 22.2521 49.1197 18.7608 50.5923C13.0403 53.0076 6.26575 53.8479 0.541951 51.2972L0.538594 51.2906ZM7.28462 54.949C7.21412 55.2115 7.00766 55.3155 6.58971 55.4178C6.49907 55.5185 6.51417 55.7579 6.31946 55.7645C5.95354 55.7777 6.03076 55.6258 5.85283 55.4409C5.69505 55.2759 5.34423 55.2759 5.28716 55.1256C5.20995 54.9259 5.17806 54.5808 5.35095 54.4141L6.29093 53.5078L7.12684 54.3877C7.29133 54.561 7.32323 54.807 7.28462 54.949ZM9.80578 60.7634C9.68996 61.1117 9.33075 61.2801 8.92622 61.0952C8.91112 61.3808 9.04708 61.3989 9.19983 61.4963C9.06554 61.5723 8.73487 61.5706 8.60059 61.5294C8.49988 61.4996 8.47806 61.3841 8.42099 61.186C8.05339 61.1761 7.8335 60.9961 7.77475 60.7848C7.69418 60.491 8.33202 59.3634 8.68284 59.3205C9.15954 59.2611 9.2569 59.616 9.47175 59.999C9.62785 60.278 9.89977 60.4811 9.80578 60.7634ZM58.6259 19.1762C58.6259 18.4762 59.2033 17.9083 59.915 17.9083C60.6267 17.9083 61.2041 18.4762 61.2041 19.1762C61.2041 19.8762 60.6267 20.4441 59.915 20.4441C59.2033 20.4441 58.6259 19.8762 58.6259 19.1762ZM50.6831 37.5966C55.712 34.7803 58.9348 31.5644 60.4119 26.0372C59.6162 31.779 55.3796 36.134 50.4699 39.0395C48.313 40.2777 46.1678 41.2814 43.7138 42.2406L43.1717 40.7333C45.7952 39.9013 48.2677 38.9157 50.6831 37.5983V37.5966ZM11.3534 45.5588C10.9103 45.1923 10.6753 44.735 10.1062 44.4725C10.6031 44.1259 10.9489 43.7825 11.3232 43.2476C11.5867 43.7594 11.9493 44.0681 12.4579 44.4494C12.0584 44.7449 11.7831 44.9265 11.3534 45.5588ZM8.82719 50.2836C8.64423 50.31 7.08319 49.0966 7.87043 48.466C8.26824 48.3191 9.24011 48.2745 9.62785 48.4577C10.5242 48.882 9.07058 50.2473 8.82719 50.2836Z" fill="url(#lg0)"/>
+      <path d="M105.252 63.0475V58.1659H105.808V63.0475H105.252ZM101.01 58.1296C102.407 58.1296 103.54 59.2439 103.54 60.6174C103.54 61.991 102.407 63.1053 101.01 63.1053C99.6138 63.1053 98.4808 61.991 98.4808 60.6174C98.4808 59.2439 99.6138 58.1296 101.01 58.1296ZM100.994 58.6281C99.9764 58.638 99.1204 59.4734 99.1002 60.5531C99.0801 61.7087 99.8958 62.5836 100.982 62.5886C101.997 62.5919 102.899 61.8506 102.914 60.6372C102.929 59.4453 102.029 58.6182 100.995 58.6281H100.994ZM135.346 61.1011L136.478 62.993C136.384 63.0525 136.015 63.1136 135.884 63.0244L134.771 61.2217L133.569 61.1606C133.505 61.8226 133.663 62.4961 133.23 63.1812C132.899 61.4676 133.079 59.9175 133.038 58.2022L134.806 58.1857C135.61 58.1774 136.201 58.6744 136.332 59.3347C136.485 60.1057 136.144 60.8023 135.345 61.1011H135.346ZM135.247 58.8147C134.692 58.6347 134.084 58.6512 133.554 58.7899L133.547 60.6356L134.717 60.6637C135.311 60.6769 135.672 60.3104 135.763 59.929C135.865 59.508 135.731 58.9599 135.247 58.813V58.8147ZM111.562 58.2121L113.319 58.1807C114.256 58.1642 114.87 58.8411 114.875 59.6533C114.88 60.4804 114.294 61.1474 113.363 61.1688L112.129 61.1969L112.112 63.0145C111.961 63.0442 111.827 63.0657 111.55 63.0046L111.563 58.2121H111.562ZM112.065 58.6661L112.099 60.629C112.564 60.6405 113.084 60.7082 113.631 60.5828C114.225 60.4457 114.375 59.8316 114.252 59.3826C114.147 58.9996 113.742 58.709 113.245 58.6958L112.065 58.6645V58.6661ZM125.19 26.0283L135.358 50.2268L132.683 50.2731L131.024 46.2202L119.392 46.1954L117.703 50.2433C116.815 50.2912 116.015 50.349 115.043 50.1955L125.19 26.0283ZM130.024 43.8495L125.183 32.1498L120.364 43.899L130.024 43.8495ZM110.506 42.7946C110.482 46.2218 107.578 48.4505 104.238 48.2887C101.212 48.1418 98.689 45.9676 98.6688 42.821L98.5614 27.0106L96.099 27.0205L96.1594 42.5536C96.1661 44.3827 96.8375 46.0881 97.8682 47.5194C100.893 51.7209 108.132 51.7754 111.229 47.6085C112.344 46.1096 113.017 44.3151 113.024 42.3885L113.071 27.0007L110.613 27.0056L110.506 42.7946ZM131.281 58.5439V58.2864L128.219 58.1791L128.214 63.0343L131.328 63.0261C131.459 63.0261 131.467 62.5391 131.323 62.5357L128.809 62.4912L128.812 60.8915L131.234 60.8139C131.382 60.8089 131.298 60.3269 131.127 60.3285L128.812 60.3533L128.834 58.7057L131.284 58.5439H131.281ZM83.2045 49.7712L84.6866 50.7469C85.6602 51.3874 86.9342 51.5294 88.0085 51.0209C88.9904 50.5554 89.6081 49.7233 90.1066 48.7741L92.183 49.9099C90.5498 53.2347 86.5935 54.7832 83.6057 52.9574L80.4181 51.0093C79.0652 50.1823 77.4639 50.5174 76.3829 51.6466C75.819 52.2359 75.4279 52.8798 75.0418 53.6342L72.8396 52.6206C73.4573 51.3214 74.3687 50.3292 75.584 49.441C70.7045 47.6762 67.72 43.0653 67.9147 37.9592C68.1665 31.3623 73.5697 26.3651 80.257 26.5483C86.4692 26.72 91.3722 31.3408 91.8641 37.4507C92.3206 43.1264 88.8209 48.2705 83.2045 49.7695V49.7712ZM89.4705 38.4462C89.4705 33.2509 85.1885 29.0412 79.9079 29.0412C74.6272 29.0412 70.3453 33.2525 70.3453 38.4462C70.3453 43.6398 74.6272 47.8512 79.9079 47.8512C85.1885 47.8512 89.4705 43.6398 89.4705 38.4462ZM89.9572 58.4597L91.6475 63.0079C91.4192 63.0607 91.2346 63.0525 91.0298 63.0211L90.6622 61.8985L88.5003 61.9068L88.0756 62.9815C87.9816 63.0706 87.6425 63.0789 87.4747 62.998L89.1012 58.5489C89.1767 58.3425 89.2472 58.2105 89.3983 58.1692C89.6366 58.1032 89.8582 58.1923 89.9572 58.4597ZM90.4457 61.3719L89.5611 58.8939L88.6748 61.3834L90.4457 61.3719ZM85.4957 58.2699L85.4688 60.3665L82.9208 60.3698L82.8638 58.2039C82.5818 58.0817 82.3434 58.2633 82.3434 58.3855L82.3468 63.0046C82.6187 63.064 82.753 63.0426 82.9024 63.0129L82.9091 60.8948H85.4839L85.4974 63.0062C85.5309 63.0772 85.9573 63.0855 86.0295 62.9353L86.0093 58.2352C86.0093 58.1081 85.4974 58.1312 85.4957 58.2682V58.2699ZM93.0726 58.2171L93.0323 63.0062C93.1901 63.0475 93.3277 63.064 93.5862 63.0062L93.6299 59.3364L96.3038 63.069C96.381 63.1169 96.7637 63.0195 96.7637 62.9287L96.7788 58.2385C96.5723 58.1048 96.2803 58.1576 96.2098 58.2369L96.1561 61.8886L93.7776 58.4812C93.6483 58.2947 93.41 58.0866 93.0709 58.2138L93.0726 58.2171ZM149.075 49.0134C147.345 49.8009 145.547 50.2565 143.63 50.2615L138.532 50.2731L138.536 26.9726L142.693 26.9644C145.09 26.9594 147.397 27.3441 149.503 28.4353C152.066 29.7626 153.928 31.8939 154.811 34.6211C156.608 40.1796 154.623 46.4579 149.077 49.0151L149.075 49.0134ZM153.023 38.3719C152.911 34.1473 150.284 30.7581 146.175 29.7114C144.496 29.2838 142.794 29.2739 141.01 29.3532V47.8628C142.519 47.9057 143.949 47.947 145.377 47.6993C150.05 46.8871 153.146 43.0951 153.021 38.3719H153.023ZM148.358 62.4681L148.343 58.2649C148.343 58.1131 147.779 58.1131 147.779 58.2649L147.761 63.0327L150.515 63.0294C150.641 62.8346 150.557 62.511 150.383 62.5077L148.36 62.4681H148.358ZM154.895 58.3194L154.838 61.6525C154.828 62.2716 154.21 62.5935 153.688 62.5869C153.172 62.582 152.523 62.3063 152.511 61.6789L152.439 58.2319C152.436 58.1098 151.932 58.118 151.934 58.2253L151.977 61.8308C151.987 62.6975 152.934 63.1251 153.686 63.1218C154.441 63.1185 155.383 62.7008 155.395 61.8259L155.439 58.227C155.439 58.1015 154.901 58.0668 154.896 58.3145L154.895 58.3194ZM157.352 58.1692L159.809 58.2303C160.321 58.2435 160.657 58.7057 160.739 59.0706C160.842 59.5345 160.79 59.9521 160.301 60.4523C160.869 60.8172 161.068 61.3422 160.973 61.9447C160.88 62.5291 160.353 63.0261 159.638 63.0277L157.323 63.0327L157.352 58.1692ZM157.886 60.2278L159.68 60.1618C160.105 60.1453 160.264 59.6021 160.232 59.3496C160.187 58.9979 159.885 58.7272 159.477 58.7239L157.886 58.7107V60.2278ZM157.876 60.733L157.881 62.4961L159.69 62.4714C160.261 62.4631 160.476 61.8837 160.419 61.5073C160.352 61.0615 159.987 60.7313 159.47 60.7313H157.876V60.733ZM143.34 58.7965C144.817 58.1312 145.508 59.5097 145.629 59.5378C145.74 59.5642 146.113 59.3595 146.057 59.2456C145.533 58.1973 144.327 57.9183 143.303 58.2418C142.312 58.5538 141.748 59.48 141.715 60.5696C141.68 61.7301 142.368 62.7272 143.363 63.0145C144.473 63.3348 145.612 62.9303 146.077 61.948C145.978 61.8028 145.718 61.6657 145.629 61.6938C145.565 61.7136 144.743 63.1994 143.165 62.3492C142.601 62.0454 142.24 61.3224 142.274 60.492C142.306 59.6979 142.75 59.0607 143.34 58.7965ZM170.859 47.3312C167.124 49.0762 162.779 48.1798 159.9 45.2709L158.06 47.0671C161.78 50.7931 167.65 51.711 172.314 49.2792C174.03 48.3845 175.175 46.8392 175.368 44.9226C175.551 43.1116 174.685 41.6522 173.246 40.7343C172.135 40.0244 170.91 39.6843 169.624 39.3311L164.388 37.8915C163.218 37.5696 161.948 36.8944 161.36 35.7685C160.061 33.2757 161.535 30.2595 164.195 29.3878C167.697 28.2405 170.985 29.4143 173.701 31.7948L175.43 30.1027C172.069 26.9875 167.453 25.5694 163.069 27.25C158.874 28.8579 157.06 33.6025 159.344 37.4326C160.068 38.6476 161.335 39.5308 162.67 39.9155L167.999 41.4574C169.251 41.8189 170.478 42.0666 171.603 42.679C172.722 43.2882 173.199 44.4372 172.623 45.6093C172.267 46.3357 171.653 46.9598 170.859 47.3312ZM118.764 58.1147C120.134 58.0734 121.295 59.0095 121.359 60.5118C121.425 62.0289 120.278 63.1152 118.929 63.1301C117.47 63.1449 116.371 62.0454 116.408 60.563C116.443 59.1845 117.463 58.156 118.763 58.1164L118.764 58.1147ZM118.857 58.6298C117.767 58.643 117.024 59.5146 116.967 60.5332C116.918 61.4115 117.549 62.4681 118.647 62.5886C119.954 62.7322 120.79 61.7103 120.799 60.6339C120.805 59.584 120.052 58.6149 118.858 58.6298H118.857ZM125.856 58.3475L123.744 60.7545C123.526 59.83 123.796 59.0392 123.33 58.1048L123.286 63.1713C123.917 62.5853 123.206 61.641 124.496 60.7231L126.121 62.9897C126.205 63.1053 126.613 63.107 126.747 62.9353L124.896 60.2394L126.611 58.2996C126.319 58.0586 126.026 58.1543 125.856 58.3491V58.3475Z" fill="url(#lg1)"/>
+      <defs>
+        <linearGradient id="lg0" x1="10.8934" y1="-9.90401" x2="62.2401" y2="68.7619" gradientUnits="userSpaceOnUse"><stop stop-color="#B78E54"/><stop offset="0.235577" stop-color="#F7D19A"/><stop offset="0.485577" stop-color="#B78E54"/><stop offset="1" stop-color="#F7D19A"/></linearGradient>
+        <linearGradient id="lg1" x1="82.2117" y1="20.1706" x2="99.0954" y2="81.187" gradientUnits="userSpaceOnUse"><stop stop-color="#B78E54"/><stop offset="0.235577" stop-color="#F7D19A"/><stop offset="0.485577" stop-color="#B78E54"/><stop offset="1" stop-color="#F7D19A"/></linearGradient>
+      </defs>
+    </svg>
+    <h1>QUY CHẾ <span>TD/FLOOR</span> PARTIME QPC</h1>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:rgba(17,17,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .scroll{max-width:980px;margin:0 auto;display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:#111;background:var(--gold);border-color:var(--gold);outline:none}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Mục lục"><div class="scroll">
+  <a href="#yeu-cau-chung">I. Yêu cầu chung</a>
+  <a href="#quyen-quyet-dinh">Quyền ra quyết định</a>
+  <a href="#toan-ven">Toàn vẹn trò chơi</a>
+  <a href="#nguoi-choi-dealer">Người chơi &amp; dealer</a>
+  <a href="#van-hanh">Vận hành giải</a>
+  <a href="#hanh-chinh">Hành chính</a>
+  <a href="#khach-hang">Khách hàng</a>
+  <a href="#an-ninh">An toàn</a>
+  <a href="#bao-cao">Báo cáo</a>
+  <a href="#floor">II. Floor</a>
+  <a href="#atd">III. ATD</a>
+</div></nav>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+.chap{padding-top:clamp(40px,6vw,72px)}
+.chap>header{display:flex;align-items:baseline;gap:16px;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.num{flex:none;font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chap h2{font-size:clamp(24px,3.4vw,32px);font-weight:700}
+.chap h2 small{display:block;font-size:15px;font-weight:500;color:var(--dim);margin-top:6px}
+.block{margin-top:28px;padding:24px clamp(18px,3vw,28px);background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.block h3{font-size:19px;font-weight:700;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.block h3::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--foil);flex:none}
+ul.rules{list-style:none;margin:0;padding:0}
+ul.rules>li{position:relative;padding:10px 0 10px 22px;color:var(--mute);border-top:1px solid var(--line)}
+ul.rules>li:first-child{border-top:0;padding-top:2px}
+ul.rules>li::before{content:"";position:absolute;left:2px;top:20px;width:6px;height:6px;border-radius:50%;background:var(--gold2)}
+ul.rules>li:first-child::before{top:12px}
+.lead{color:var(--ink);font-weight:600}
+.note{margin:10px 0 0;padding:12px 14px;background:var(--panel2);border-left:2px solid var(--gold);border-radius:0 8px 8px 0;color:var(--mute)}
+.callout{margin-top:28px;padding:24px clamp(18px,3vw,28px);border-radius:14px;background:linear-gradient(135deg,#241f16,#18181a 60%);border:1px solid rgba(215,186,133,.35);color:var(--ink);font-size:17px}
+</style>
+<main>
+
+<section class="chap" id="yeu-cau-chung">
+  <header><span class="num">I</span><h2>YÊU CẦU CHUNG</h2></header>
+  <div class="block">
+    <ul class="rules">
+      <li>Nghiêm túc và tập trung trong toàn bộ thời gian làm việc tại CLB, có tinh thần trách nhiệm cao và bắt buộc phải biết làm việc nhóm.</li>
+      <li>Khi giao tiếp hoặc yêu cầu khách hàng phải luôn giữ thái độ ân cần, cử chỉ thân thiện từ hành động đến lời nói, tạo cho người chơi cảm giác thoải mái và không khí chuyên nghiệp.</li>
+      <li>Trang phục (quần âu, giày tây, áo sơ mi đen/trắng thắt cà vạt và vest đen), đầu tóc gọn gàng sạch sẽ, không nhuộm các màu tóc quá nổi bật hoặc màu quá sáng.</li>
+      <li>Tác phong làm việc nhanh gọn, dứt khoát và luôn giữ bình tĩnh để giải quyết vấn đề trong mọi trường hợp, đặc biệt không tranh cãi với đồng nghiệp trong khuôn viên giải đấu của CLB.</li>
+      <li>Có tinh thần tự giác cao, ham học hỏi, cần cù trong công việc.</li>
+      <li>Tuân thủ nghiêm ngặt nội quy CLB và giờ giấc làm việc (luôn có mặt trước ca làm việc ít nhất 10 phút).</li>
+      <li>Giữ gìn vệ sinh chung và bảo quản tài sản, dụng cụ làm việc, thi đấu (Ca tối phải luôn đảm bảo bàn ghế kê gọn gàng, dọn sạch giấy rác, dụng cụ làm việc phải được cất gọn gàng, ngăn nắp ở đúng nơi quy định, Ca sáng kiểm kê lại các đầu mục trên trước khi bắt đầu giải đấu).</li>
+      <li><span class="lead">Quản lý và giám sát màn hình hiển thị giải đấu:</span>
+        <p class="note">Đảm bảo màn hình hiển thị đúng giải đấu diễn ra trên các bàn thi đấu, rà soát lại toàn bộ thông tin hiển thị, structure của giải đấu tiến hành thực hiện các thay đổi nếu có theo chỉ đạo của TD chính.</p></li>
+    </ul>
+  </div>
+
+  <div class="block" id="quyen-quyet-dinh">
+    <h3>Quyền ra quyết định chính</h3>
+    <ul class="rules">
+      <li><strong>Quyền quyết định cuối cùng cho mọi phán xử:</strong> Nhân viên Floor/ATD là người đưa ra quyết định xử phạt cho hầu hết các tranh chấp, sai sót và các tình huống bất thường xảy ra trong quá trình thi đấu. Quyết định của họ có tính ràng buộc đối với tất cả người chơi, trong bất cứ tình huống nào có thể xảy ra tranh cãi, tranh chấp gay gắt TD sẽ phải được gọi ra để đưa ra quyết định cuối cùng.</li>
+      <li><strong>Ưu tiên tính công bằng:</strong> Nhiệm vụ chính của floor là đặt lợi ích của trò chơi và sự công bằng lên hàng đầu trong mọi quyết định. Khi xảy ra tình huống bất thường, các quyết định dựa trên tính thực tế và hướng tới công bằng sẽ được ưu tiên hơn các quy tắc kỹ thuật.</li>
+    </ul>
+  </div>
+
+  <div class="block" id="toan-ven">
+    <h3>Tính toàn vẹn của trò chơi và thực thi luật</h3>
+    <ul class="rules">
+      <li><strong>Tuân thủ việc giám sát:</strong> Floor/ATD liên tục quan sát các bàn đang chơi để phát hiện các dấu hiệu bất thường trong hành vi của người chơi và dealer. Đảm bảo mọi ván đấu diễn ra minh bạch và tuân thủ đúng luật giải đấu.</li>
+      <li><strong>Giải quyết tranh chấp:</strong> Xử lý tất cả tranh chấp giữa người chơi, dealer và các bên liên quan. Bao gồm tranh chấp pot, chia bài sai, lỗi hành động và tranh cãi khi showdown.</li>
+      <li><strong>Diễn giải luật:</strong> Cung cấp cách hiểu chính xác và có thẩm quyền về luật khi phát sinh tình huống cần làm rõ hoặc khi các quy tắc có mâu thuẫn.</li>
+    </ul>
+  </div>
+
+  <div class="block" id="nguoi-choi-dealer">
+    <h3>Quản lý người chơi và dealer</h3>
+    <ul class="rules">
+      <li><strong>Xử phạt:</strong> Đưa ra hình phạt cho các vi phạm như thiếu chuẩn mực, chơi “soft play”, hành vi xúc phạm, gây rối hoặc gian lận. Hình phạt có thể từ cảnh cáo, mất lượt, mất vòng chơi đến truất quyền thi đấu.</li>
+      <li><strong>Giám sát hành vi người chơi:</strong> Theo dõi và xử lý các hành vi như câu giờ quá mức, cư xử không phù hợp, lời nói xúc phạm hoặc vi phạm quy tắc ứng xử.</li>
+      <li><strong>Giám sát dealer:</strong> Đánh giá hiệu suất dealer, hướng dẫn quy trình chuẩn và xử lý các lỗi chia bài hoặc sai sót. Báo cáo cho quản lý nếu có sai lệch so với quy trình tiêu chuẩn.</li>
+    </ul>
+  </div>
+
+  <div class="block" id="van-hanh">
+    <h3>Quản lý vận hành giải đấu</h3>
+    <ul class="rules">
+      <li><strong>Quản lý bàn:</strong> Giám sát việc gộp bàn và cân bằng bàn khi giải đấu diễn ra. Đảm bảo việc di chuyển người chơi hợp lý và duy trì sự cân bằng giữa các bàn.</li>
+      <li><strong>Quản lý chip:</strong> Giám sát việc đổi chip (color-up), chip race và quản lý mệnh giá chip. Thực hiện đổi chip khi cần để đảm bảo tiến độ giải đấu.</li>
+      <li><strong>Nhịp độ giải đấu:</strong> Duy trì tốc độ chơi hợp lý bằng cách kiểm soát thời gian diễn ra giải đấu (vd: giờ mở đăng kí, đóng đăng kí, thời gian thực tế, v.v…), điều chỉnh thời gian khi cần và đảm bảo giải đấu diễn ra đúng tiến độ.</li>
+    </ul>
+  </div>
+
+  <div class="block" id="hanh-chinh">
+    <h3>Công việc hành chính và hồ sơ</h3>
+    <ul class="rules">
+      <li><strong>Ghi chép:</strong> Hoàn thành các giấy tờ cần thiết và lưu trữ chính xác thông tin về hoạt động giải đấu, các hình phạt và sự cố quan trọng.</li>
+      <li><strong>Phối hợp nhân sự:</strong> Làm việc với dealer, giám đốc giải đấu và các floor khác để đảm bảo vận hành trơn tru và truyền đạt thông tin hiệu quả.</li>
+      <li><strong>Giám sát tài chính:</strong> Kiểm tra và đảm bảo việc xử lý buy-in, rebuy và làm pay-out đúng quy trình.</li>
+    </ul>
+  </div>
+
+  <div class="block" id="khach-hang">
+    <h3>Quan hệ khách hàng và dịch vụ</h3>
+    <ul class="rules">
+      <li><strong>Hỗ trợ người chơi:</strong> Cung cấp thông tin và hỗ trợ về luật, quy trình và giải đáp các thắc mắc. Đảm bảo trải nghiệm tốt cho người chơi nhưng vẫn giữ tính công bằng.</li>
+      <li><strong>Hòa giải xung đột:</strong> Giải quyết mâu thuẫn giữa người chơi một cách chuyên nghiệp và công bằng, đảm bảo tôn trọng và duy trì tiến độ giải đấu.</li>
+      <li><strong>Quản lý khách hàng VIP:</strong> Xử lý các yêu cầu đặc biệt và hỗ trợ người chơi có nhu cầu riêng khi có thể.</li>
+    </ul>
+  </div>
+
+  <div class="block" id="an-ninh">
+    <h3>An toàn và an ninh</h3>
+    <ul class="rules">
+      <li><strong>Theo dõi hành vi đáng ngờ:</strong> Quan sát và báo cáo các hành vi đáng nghi, thông đồng hoặc gian lận.</li>
+      <li><strong>Đảm bảo môi trường an toàn:</strong> Giữ khu vực thi đấu an toàn, xử lý các vấn đề phát sinh về an ninh.</li>
+      <li><strong>Bảo vệ tài sản:</strong> Bảo vệ toàn bộ tài sản giải đấu như chip, bài và thiết bị. Giám sát chip và ngăn chặn việc mang tài sản ra ngoài trái phép.</li>
+    </ul>
+  </div>
+
+  <div class="block" id="bao-cao">
+    <h3>Giao tiếp và báo cáo</h3>
+    <ul class="rules">
+      <li><strong>Cập nhật cho quản lý:</strong> Báo cáo thường xuyên cho ban tổ chức về tiến độ giải, vấn đề phát sinh và hiệu suất nhân sự.</li>
+      <li><strong>Báo cáo sự cố:</strong> Ghi nhận và báo cáo các sự cố quan trọng, vi phạm luật và tình huống bất thường.</li>
+    </ul>
+  </div>
+
+  <div class="callout">Vai trò của Floor/ATD yêu cầu: kiến thức sâu về luật poker, tốt nghiệp chứng chỉ TDA có giám sát, kỹ năng giao tiếp tốt, thành thạo tiếng Anh, khả năng phán đoán dưới áp lực và đưa ra quyết định nhanh chóng, công bằng để đảm bảo tính toàn vẹn của giải đấu và sự hài lòng của người chơi.</div>
+</section>
+
+<style>
+.steps{list-style:none;counter-reset:s;margin:6px 0 0;padding:0;display:grid;gap:14px}
+.steps>li{counter-increment:s;position:relative;padding:16px 16px 16px 60px;background:var(--panel2);border-radius:10px;color:var(--mute)}
+.steps>li::before{content:counter(s);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#111;background:var(--foil)}
+.steps p{margin:10px 0 0}
+.ex{margin-top:10px;padding:12px 14px;border:1px dashed rgba(215,186,133,.4);border-radius:8px;color:var(--mute)}
+.ex b{color:var(--gold);font-weight:600}
+.sub{margin-top:24px}
+.sub>h4{margin:0 0 10px;font-size:17px;font-weight:700;color:var(--ink)}
+.sub p{margin:0 0 10px;color:var(--mute)}
+</style>
+<section class="chap" id="floor">
+  <header><span class="num">II</span><h2>FLOOR</h2></header>
+  <div class="block">
+    <p style="margin:0;color:var(--ink);font-weight:500">Hỗ trợ TD/ATD xuyên suốt quá trình làm việc bao gồm những công việc sau:</p>
+  </div>
+
+  <div class="block">
+    <h3>Chip Running</h3>
+    <div class="sub" style="margin-top:4px">
+      <h4>Fill chip</h4>
+      <p>CLB sẽ áp dụng hình thức bàn giao chip tại bàn, các bạn floor sẽ có 2 nhiệm vụ chính sau đây:</p>
+      <ol class="steps">
+        <li>Theo dõi số lượng chip chưa bán trên các bàn trong giải đấu được giao, sau khi các bàn đầu tiên của giải đấu bắt đầu chạy, tiến hành fill chips vào các bàn đấu.
+          <div class="ex"><b>Ex:</b> Bàn 1 có 10 stack khởi điểm và đã phát cho 9 player, sau khi bắt đầu giải đấu được balance sang bàn thứ 2 với 14 vdv (7-7). Floor lấy bớt stack của bàn thứ 2 và chia đều sang 2 bàn (2-2), số stack còn lại chuyển sang bàn chờ, tiến hành fill chips khi rack trên bàn đấu vơi đi.</div>
+          <p>Nếu có vị trí được di chuyển, bust out, đóng bàn thì sẽ phải refill ngay vào bàn đó hoặc theo chỉ dẫn của Giám sát chính trong giải đấu.</p></li>
+        <li>Trước khi đóng đăng kí 10 phút, cùng với TD/ATD thu lại toàn bộ số stack chưa bán trên tất cả các bàn thi đấu của giải đấu đó để kiểm soát số lượng và tiến hành bàn giao cho từng vận động viên đăng kí muộn. Sau khi đóng đăng kí, chốt số lượng với TD/ATD để kiểm tra chéo với Chip Master/Thu ngân.</li>
+      </ol>
+    </div>
+    <div class="sub">
+      <h4>Chip Race, Color up</h4>
+      <ul class="rules">
+        <li>Trước mỗi giai đoạn chip race hoặc color up theo yêu cầu của TD/ATD, chuẩn bị sẵn khay Trắng (Rack) trên tất cả các bàn thi đấu ở bên tay phải của dealer (trước Breaktime 3-5 phút đối với chip race hoặc chờ hiệu lệnh của TD đối với color up).</li>
+        <li>Khi TD đi chip race hoặc Color up, luôn cầm sẵn 1-2 khay đựng chip trống và đi theo hỗ trợ chuyển các khay chip đã được race/color up trên bàn về vị trí chỉ định, tuyệt đối không được nghịch chip, đặt chip, khay lên trên bàn đang thi đấu.</li>
+        <li>Luôn giám sát số lượng chip đã race để đảm bảo không có sai sót, nhầm lẫn nào xảy ra cho đến khi bàn giao với chip master.</li>
+      </ul>
+    </div>
+    <div class="sub">
+      <h4>Dụng cụ làm việc</h4>
+      <p>Luôn chuẩn bị trước các dụng cụ làm việc để đảm bảo công tác giám sát giải đấu. (VD: Micro, Timebank, Khay đựng chip, Time Clock...)</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Hỗ trợ giám sát giải đấu và các công việc khác được giao</h3>
+    <p style="margin:0 0 12px;color:var(--dim)">(Bust player out, Balancing Table, Redraw, chip bag v.v…).</p>
+    <ul class="rules">
+      <li><strong>Bust player out:</strong> Túc trực và lập tức bust out player mỗi khi có thông tin seat open. Không để miss thông tin hoặc để cashier phải nhắc bust player.</li>
+      <li><strong>Balancing Table:</strong> Tightly Balance (cân bàn sát số người) ngay sau khi đóng đăng kí đối với mọi giải đấu. Đối với bàn 8 max nếu lượng người chơi đăng kí không liên tục, tiến hành balance ngay khi có thể. Gap (khoảng chênh lệch) 2 người là có thể chấp nhận được trong thời gian mở đăng kí tùy vào tình hình vận hành. (Redraw, chip bag v.v…).</li>
+      <li>Hỗ trợ tường thuật lại tình huống trên bàn cho ATD khi có tình huống cần xử phạt xảy ra.
+        <p class="note"><strong>Lưu ý:</strong> Trước khi tường thuật lại, cần phải nắm rõ đầy đủ thông tin về tình huống, tránh đưa ra thông tin sai lệch.</p></li>
+      <li>Hỗ trợ giám sát Dealer ở trong giải đấu được chỉ định, nhắc nhở đối với các lỗi nhỏ không ảnh hưởng nhiều đến giải đấu. Báo cáo và xử lý kịp thời khi có các tình huống lỗi nặng gây ảnh hưởng đến người chơi và giải đấu.</li>
+      <li>Hỗ trợ/giải đáp các thắc mắc cho người chơi</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.rules .dash{margin:10px 0 0;padding:0;list-style:none}
+.rules .dash li{position:relative;padding:6px 0 6px 18px}
+.rules .dash li::before{content:"";position:absolute;left:0;top:17px;width:10px;height:1px;background:var(--gold)}
+.alert{margin-top:16px;display:grid;gap:10px}
+.alert>div{padding:14px 16px;background:var(--panel2);border-radius:10px;border:1px solid var(--line);color:var(--mute)}
+.alert>div::before{content:"—";color:var(--gold);margin-right:8px}
+foot,footer{display:block}
+.end{max-width:980px;margin:0 auto;padding:28px max(5vw,16px) 48px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.end b{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+</style>
+<section class="chap" id="atd">
+  <header><span class="num">III</span><h2>ASSISTANT TOURNAMENT DIRECTOR</h2></header>
+
+  <div class="block">
+    <h3>1. Vận hành giải đấu</h3>
+    <ul class="rules">
+      <li>Luôn theo dõi và nắm bắt được thông tin của lịch thi đấu hàng ngày xuyên suốt sự kiện diễn ra.</li>
+      <li>Trước mỗi giải đấu được phân công, phải có mặt trước ít nhất 10 phút để tiến hành chuẩn bị và setup cho giải đấu đó. Rà soát lại toàn bộ thông tin, dụng cụ thi đấu và dụng cụ làm việc trước khi bắt đầu giải đấu (bàn giao chip, kiểm kê số lượng, timebank, button, allin, time clock…). Đọc mic thông báo cho các vận động viên về giải đấu sắp diễn ra trước 30 phút.</li>
+      <li>Đảm bảo phải có ít nhất 2 bàn chờ trước 30 phút (nhiều hơn với những tour có số lượng đăng kí đông hoặc đủ bàn với những tour vào day 2) và sẵn sàng chạy trước khi giải đấu diễn ra.</li>
+      <li>Bắt đầu giải đấu với ít nhất 4 vđv đã đăng kí tại bàn đầu tiên nếu đã đến giờ chạy tour. Luôn túc trực phần mềm để sẵn sàng mở bàn khi cán mốc số lượng vđv nhất định</li>
+      <li><strong>Mở bàn mới:</strong> Luôn đợi người chơi mới ngồi tại bàn rồi mới tiến hành Balance bằng cách High Card từ các bàn cũ sang. Khi có đủ 4 người chơi ngồi tại bàn mới, Floor nhắc dealer High Card chia lại button để tiến hành chạy bàn, tiếp tục Balance cho đến khi các bàn đều nhau. Đối với tất cả các giải đấu 8-MAX, nếu số lượng VĐV đăng kí trước khi giải đấu bắt đầu không vượt quá 8, bàn đầu tiên sẽ luôn start với 9-MAX, tiến hành redraw sang 2 bàn khi có đủ ít nhất 10 vđv thực tế ngồi tại bàn.</li>
+      <li><strong>Giám sát giải đấu:</strong> Xuyên suốt quá trình giải đấu vận hành, trong giờ làm việc các giám sát phải luôn phối hợp để túc trực giám sát giải đấu, nếu có việc quan trọng, giải quyết nhu cầu cá nhân… Phải thông báo cho người có thẩm quyền tương đương hoặc hơn giám sát hộ trước khi rời đi.</li>
+      <li>Luôn để ý sát sao lượng Buyin của giải đấu đó, trong trường hợp giải đấu có GTD và bị overlay, dựa theo tình hình thực tế phải có các giải pháp sớm nhất để giảm thiểu rủi ro cho giải đấu (liên tục marketing bằng cách đọc mic giới thiệu cho người chơi tại CLB hoặc báo cho đội Content của CLB để quảng cáo truyền thông).</li>
+      <li>Đảm bảo rằng không được có bất cứ sai sót nào về chip thi đấu, gian lận giữa người chơi hoặc với Dealer.</li>
+      <li>Liên lạc giữa các bộ phận bằng những cách sau được coi là phù hợp tại CLB: Kiss Call (chỉ Floor), Ra hiệu, nhắn tin riêng hoặc giao tiếp ở khoảng cách gần.</li>
+      <li>Trước mỗi giai đoạn của giải đấu, bắt buộc phải đọc mic để thông báo cho người chơi và dealer (VD: Blind up, Break time, chip race, đóng đăng kí, redraw, final table…).</li>
+      <li>Tiến hành đọc mic cảm ơn các vận động viên đã đăng kí giải đấu đó trong trường hợp đủ hoặc thừa GTD.</li>
+      <li>Trong quá trình giao tiếp hoặc xử lý tình huống, xử phạt người chơi, trực tiếp đứng sau player và nói vừa đủ nghe sau tai, xác nhận lại với dealer mức phạt cụ thể, giọng nói lịch sự dễ nghe, không tranh luận hoặc tranh cãi với người chơi trên bàn hoặc trong khu vực thi đấu của CLB, có thể đợi người chơi kết thúc hand và mời ra nói chuyện riêng nếu thực sự cần thiết.</li>
+    </ul>
+    <div class="alert">
+      <div>Mỗi khi dealer gọi floor và phải tiến hành xử lý trên bàn, TD phải đứng sau dealer để xử lý vấn đề, tuyệt đối không đứng nói với từ bên ngoài vào bàn.</div>
+      <div>Mỗi khi xử phạt hand (chủ yếu là một hand) floor atd đứng lại chờ dealer phạt xong mới di chuyển sang vị trí khác.</div>
+      <div>Flop 4 lá hoặc redeal flop-turn-river, sau khi xử đứng tại bàn đảm bảo các lá được chia đúng trước khi rời đi, tránh trường hợp burn thêm lần nữa.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>2. Những công việc khác</h3>
+    <ul class="rules">
+      <li>Toàn bộ quá trình giải thích/thông báo cho người chơi các giai đoạn, tiến trình của giải đấu phải được đọc mic dưới dạng song ngữ Anh/Việt.</li>
+      <li><strong>MC cho giai đoạn Hand for Hand:</strong> trong quá trình MC cho các hand bài All-in &amp; Call, toàn bộ phải được đọc bằng Tiếng Anh.</li>
+      <li><strong>Fast Structure:</strong> QPC sẽ áp dụng tiến trình fast structure khi tiến gần đến giai đoạn H4H cho tất cả các tour đấu không phải Turbo và có GTD (Tối đa 8 người hoặc có thể làm tròn theo số bàn tuỳ tình hình giải đấu). TD sẽ áp dụng Fast Structure ngay khi người chơi có dấu hiệu tank time hoặc theo chỉ định của BLĐ/TD.</li>
+      <li><strong>Trước khi bắt đầu bàn thi đấu final/livestream:</strong> Thông báo cho người chơi về các quy định của bàn thi đấu, bao gồm:
+        <ul class="dash">
+          <li>Không sử dụng các thiết bị điện tử mỗi khi lá bài đầu tiên được chia đến tay, chỉ sử dụng khi đã fold bài hoặc kết thúc ván đấu (bỏ vào thùng đựng đồ cá nhân và không sử dụng trong thời gian thi đấu đối với bàn livestream trừ trường hợp thực sự cần thiết).</li>
+          <li>Người chơi phải chấp thuận với việc hình ảnh và thông tin cá nhân sẽ được BTC sử dụng cho mục đích quảng cáo (hình ảnh, video…)</li>
+          <li>VĐV sẽ không được deal giải trong bất cứ trường hợp nào và giải đấu sẽ được diễn ra xuyên suốt quá trình vận hành.</li>
+        </ul></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<style>
+@media print{
+  body{background:#fff;color:#111;font-size:12pt}
+  .nav{display:none}
+  .hero{background:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .block,.callout{background:#fff;border-color:#ccc;break-inside:avoid}
+  .block h3,.sub>h4,strong,.lead{color:#111}
+  ul.rules>li,.sub p,.steps>li,.alert>div,.note,.ex{color:#222;background:#fff}
+  .num{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<footer class="end">
+  <span><b>Quads Poker Club</b></span>
+  <span>quadspoker.vn</span>
+</footer>
+</body>
+</html>
