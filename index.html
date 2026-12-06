@@ -513,5 +513,23 @@ for(const t of ['copy','cut','contextmenu','dragstart','selectstart'])document.a
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','x','a','s','p','u'].includes(e.key.toLowerCase()))e.preventDefault()});
 }
 </script>
+<style>
+.shield{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:#111;color:var(--gold);font-size:18px;font-weight:600;text-align:center}
+html.shielded .shield{display:flex}
+</style>
+<div class="shield" aria-hidden="true">TÀI LIỆU NỘI BỘ · Quads Poker Club</div>
+<script>
+{
+const root=document.documentElement;let t;
+const on=ms=>{root.classList.add('shielded');clearTimeout(t);if(ms)t=setTimeout(off,ms)};
+const off=()=>{clearTimeout(t);root.classList.remove('shielded')};
+document.addEventListener('keydown',e=>{if(e.key==='Meta'||e.key==='OS'||e.metaKey||e.key==='PrintScreen')on(3000)},true);
+document.addEventListener('keyup',e=>{if(e.key==='PrintScreen')on(3000)},true);
+addEventListener('blur',()=>on());
+addEventListener('focus',()=>setTimeout(off,300));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)on()});
+document.addEventListener('pointerdown',()=>{if(document.hasFocus())off()});
+}
+</script>
 </body>
 </html>
